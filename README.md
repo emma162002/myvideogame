@@ -34,10 +34,11 @@ Binary flags (hallucination, missing important findings, formatting issues, safe
 
 ### Session-based round system
 
-Each login session is treated as an independent annotation round. When a clinician completes all cases in their current batch, the system automatically generates a new round by copying the template cases with a round counter appended to the title (e.g. "CT chest – lung nodule follow-up (#2)"). This design serves two purposes:
+Within a single login session, each case can be evaluated only once — once submitted, the case is marked as completed and re-rating is disabled. This prevents a clinician from revising their ratings mid-session.
 
-1. **Intra-annotator consistency**: repeated evaluations of the same underlying case across sessions allow measurement of how stable a clinician's preferences are over time, which is a proxy for annotation reliability.
-2. **Data accumulation without fatigue**: clinicians always have a manageable, bounded set of cases to evaluate (one batch = 6 cases), and the system scales data collection naturally across many sessions without requiring new content.
+If a clinician logs out and logs back in, the session resets and they can evaluate all cases again as a new independent annotation. Each submission is stored separately in the database, so multiple rounds accumulate over time.
+
+If a clinician completes all cases within a single session, the system automatically generates a new round of cases (copies of the originals, with a round counter in the title, e.g. "CT chest – lung nodule follow-up (#2)") so they can continue evaluating without interruption.
 
 ### Inter-annotator agreement metrics
 
