@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyVideoGame – Your Personalized Video Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #ff4fa3;
+      --orange: #ff8c42;
+      --yellow: #ffd84b;
+      --purple: #8b5cf6;
+      --blue:   #3b82f6;
+      --cyan:   #06b6d4;
+      --grad1:  linear-gradient(135deg, #ff4fa3, #ff8c42, #ffd84b);
+      --grad2:  linear-gradient(135deg, #8b5cf6, #3b82f6, #06b6d4);
+      --grad3:  linear-gradient(135deg, #ff4fa3, #8b5cf6);
+      --dark:   #0f0e17;
+      --card:   #1e1b2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(15,14,23,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo {
+      font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px;
+      background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── DEMO BANNER ── */
+    .demo-banner {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+      display: flex; align-items: center; gap: .8rem;
+      background: var(--card); border: 1px solid rgba(255,79,163,.4);
+      border-radius: 16px; padding: .9rem 1.4rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(255,79,163,.1);
+      animation: popIn .5s cubic-bezier(.175,.885,.32,1.275) .8s both;
+    }
+    @keyframes popIn {
+      from { transform: scale(.7) translateY(20px); opacity: 0; }
+      to   { transform: scale(1) translateY(0);     opacity: 1; }
+    }
+    .demo-banner span { font-size: .85rem; color: rgba(255,255,255,.8); font-weight: 600; }
+    .demo-banner a {
+      padding: .5rem 1.2rem; border-radius: 50px;
+      background: var(--grad1); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: .85rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(255,79,163,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .demo-banner a:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255,79,163,.6); }
+
+    /* ── PLAY SECTION ── */
+    #play {
+      background: linear-gradient(135deg, #1a0a2e 0%, #0f0e17 50%, #0a1a2e 100%);
+      padding: 5rem 1.5rem;
+    }
+    .play-card {
+      max-width: 820px; margin: 3rem auto 0;
+      background: linear-gradient(135deg, rgba(139,92,246,.15), rgba(255,79,163,.1));
+      border: 1px solid rgba(255,79,163,.25);
+      border-radius: 28px; padding: 3.5rem 2.5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .play-card::before {
+      content:''; position:absolute; inset:-2px; border-radius:30px;
+      background: var(--grad3); z-index:-1; filter:blur(20px); opacity:.25;
+    }
+    .play-emoji { font-size: 4rem; margin-bottom: 1rem; display: block; }
+    .play-card h3 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: .8rem;
+    }
+    .play-card p { font-size: 1rem; color: rgba(255,255,255,.65); margin-bottom: 2rem; line-height: 1.7; max-width: 500px; margin-left:auto; margin-right:auto; }
+    .play-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: 1rem 2.8rem; border-radius: 50px;
+      background: var(--grad1); color: #fff; text-decoration: none;
+      font-weight: 900; font-size: 1.15rem;
+      box-shadow: 0 10px 40px rgba(255,79,163,.5);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .play-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 18px 50px rgba(255,79,163,.65); }
+    .itch-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      margin-top: 1.2rem; padding: .35rem .9rem; border-radius: 50px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      font-size: .75rem; color: rgba(255,255,255,.5);
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; transition: color .25s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      padding: .55rem 1.4rem; border-radius: 50px; border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: .9rem;
+      background: var(--grad1); color: #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255,79,163,.4); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 20% 40%, rgba(139,92,246,.25) 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 60%, rgba(255,79,163,.2) 0%, transparent 55%),
+                  radial-gradient(ellipse at 50% 10%, rgba(59,130,246,.15) 0%, transparent 50%);
+    }
+    .floating-shapes span {
+      position: absolute; border-radius: 50%;
+      animation: floatShape 8s ease-in-out infinite;
+      opacity: .18;
+    }
+    .floating-shapes span:nth-child(1){ width:280px; height:280px; background:var(--pink);   top:10%; left:5%;  animation-delay:0s; }
+    .floating-shapes span:nth-child(2){ width:180px; height:180px; background:var(--cyan);   top:60%; right:8%; animation-delay:2s; }
+    .floating-shapes span:nth-child(3){ width:120px; height:120px; background:var(--yellow); bottom:15%; left:20%; animation-delay:4s;}
+    .floating-shapes span:nth-child(4){ width:220px; height:220px; background:var(--purple); top:5%; right:20%; animation-delay:1s;}
+    @keyframes floatShape {
+      0%,100%{ transform:translateY(0) scale(1); }
+      50%{ transform:translateY(-30px) scale(1.05); }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 860px; }
+    .hero-badge {
+      display: inline-block; padding: .4rem 1.2rem; border-radius: 50px; margin-bottom: 1.5rem;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+      color: rgba(255,255,255,.85);
+    }
+    .hero-badge span { color: var(--yellow); }
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.08; margin-bottom: 1.5rem;
+    }
+    h1 .gradient-text {
+      background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.3rem); color: rgba(255,255,255,.72);
+      line-height: 1.7; max-width: 640px; margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: .85rem 2.2rem; border-radius: 50px; border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem;
+      background: var(--grad1); color: #fff;
+      box-shadow: 0 8px 30px rgba(255,79,163,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,79,163,.5); }
+    .btn-secondary {
+      padding: .85rem 2.2rem; border-radius: 50px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem;
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,.3);
+      transition: background .2s, border-color .2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.6); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 4rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.2rem; font-weight: 900;
+      background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .8rem; color: rgba(255,255,255,.55); margin-top: .2rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 1.5rem; }
+    .section-tag {
+      display: inline-block; padding: .3rem 1rem; border-radius: 50px; margin-bottom: 1rem;
+      font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(255,255,255,.07); color: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,.6);
+      max-width: 580px; margin: 0 auto; line-height: 1.75;
+    }
+    .center-text { text-align: center; }
+    .max-container { max-width: 1100px; margin: 0 auto; }
+
+    /* ── GAME DESCRIPTION ── */
+    #game {
+      background: linear-gradient(180deg, var(--dark) 0%, #120f20 100%);
+    }
+    .game-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center; margin-top: 3.5rem;
+    }
+    @media(max-width:768px){ .game-grid{ grid-template-columns:1fr; } }
+    .game-visual {
+      border-radius: 24px; overflow: hidden; position: relative;
+      background: var(--grad2);
+      height: 360px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .game-icon-big { font-size: 8rem; filter: drop-shadow(0 0 40px rgba(139,92,246,.7)); }
+    .game-glow {
+      position: absolute; inset: -2px; border-radius: 26px;
+      background: var(--grad2); z-index: -1; filter: blur(18px); opacity: .6;
+    }
+    .game-features { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feature-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: var(--card); border-radius: 16px; padding: 1.4rem;
+      border: 1px solid rgba(255,255,255,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .feature-item:hover { transform: translateX(6px); box-shadow: -4px 0 20px rgba(139,92,246,.25); }
+    .feat-icon {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .feat-icon.c1{ background: linear-gradient(135deg,#ff4fa3,#ff8c42); }
+    .feat-icon.c2{ background: linear-gradient(135deg,#8b5cf6,#3b82f6); }
+    .feat-icon.c3{ background: linear-gradient(135deg,#06b6d4,#8b5cf6); }
+    .feat-icon.c4{ background: linear-gradient(135deg,#ffd84b,#ff8c42); }
+    .feat-text h4 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
+    .feat-text p  { font-size: .875rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+    /* ── HOW IT WORKS ── */
+    #how {
+      background: linear-gradient(180deg, #120f20 0%, #0f0e17 100%);
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .step-card {
+      background: var(--card); border-radius: 20px; padding: 2rem 1.6rem;
+      border: 1px solid rgba(255,255,255,.07); text-align: center;
+      position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .step-card::before {
+      content:''; position:absolute; inset:-1px; border-radius:21px;
+      background: var(--grad3); z-index:-1; opacity:0; transition: opacity .3s;
+    }
+    .step-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(139,92,246,.25); }
+    .step-card:hover::before { opacity: .15; }
+    .step-num {
+      font-size: 3.5rem; font-weight: 900; line-height: 1;
+      background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: .8rem;
+    }
+    .step-icon { font-size: 2.5rem; margin-bottom: .8rem; }
+    .step-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; }
+    .step-card p { font-size: .875rem; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+    /* ── TEAM ── */
+    #team {
+      background: linear-gradient(180deg, #0f0e17 0%, #120f20 100%);
+    }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .team-card {
+      background: var(--card); border-radius: 20px; padding: 2rem 1.5rem;
+      text-align: center; border: 1px solid rgba(255,255,255,.07);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(255,79,163,.2); }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 1rem;
+    }
+    .a1{ background: var(--grad1); }
+    .a2{ background: var(--grad2); }
+    .a3{ background: linear-gradient(135deg,#ffd84b,#ff8c42); }
+    .a4{ background: linear-gradient(135deg,#06b6d4,#8b5cf6); }
+    .team-card h3 { font-size: 1.05rem; font-weight: 700; }
+    .team-card .role {
+      font-size: .8rem; color: rgba(255,255,255,.5); margin: .3rem 0 .8rem;
+    }
+    .team-card .bio { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(180deg, #120f20 0%, #0a0917 100%);
+    }
+    .contact-wrapper {
+      max-width: 620px; margin: 3.5rem auto 0;
+      background: var(--card); border-radius: 24px; padding: 3rem 2.5rem;
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    @media(max-width:560px){ .form-row{ grid-template-columns:1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.2rem; }
+    .form-group label { font-size: .85rem; font-weight: 600; color: rgba(255,255,255,.8); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px; padding: .8rem 1rem;
+      font-family: 'Poppins', sans-serif; font-size: .9rem; color: #fff;
+      outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(139,92,246,.2);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: #1e1b2e; }
+    .form-submit {
+      width: 100%; padding: .9rem; border-radius: 50px; border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem;
+      background: var(--grad1); color: #fff;
+      box-shadow: 0 8px 30px rgba(255,79,163,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,79,163,.5); }
+    .newsletter-strip {
+      display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .newsletter-strip input {
+      flex: 1; min-width: 180px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50px; padding: .75rem 1.4rem;
+      font-family: 'Poppins', sans-serif; font-size: .9rem; color: #fff;
+      outline: none; transition: border-color .2s;
+    }
+    .newsletter-strip input:focus { border-color: var(--pink); }
+    .newsletter-strip button {
+      padding: .75rem 1.8rem; border-radius: 50px; border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: .9rem;
+      background: var(--grad2); color: #fff;
+      transition: transform .2s;
+    }
+    .newsletter-strip button:hover { transform: scale(1.04); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070610;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 1.4rem; font-weight: 900;
+      background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: .5rem;
+    }
+    footer p { font-size: .8rem; color: rgba(255,255,255,.35); }
+
+    /* ── SCROLL REVEAL ANIMATION ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING DEMO BANNER -->
+<div class="demo-banner">
+  <span>🎮 Try our game!</span>
+  <a href="https://emmabattaglia.itch.io/emmarichi" target="_blank" rel="noopener">Play Now</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">MyVideoGame</div>
+  <ul class="nav-links">
+    <li><a href="#play">🎮 Play</a></li>
+    <li><a href="#game">The Game</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="floating-shapes">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-content reveal">
+    <div class="hero-badge">🎮 <span>The new era of gaming</span> is here</div>
+    <h1>
+      Your video game.<br>
+      <span class="gradient-text">Built just for you.</span>
+    </h1>
+    <p class="hero-sub">
+      MyVideoGame turns your vision into a one-of-a-kind gaming experience.
+      Choose your settings, characters and stories — and live adventures
+      only you could imagine.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://emmabattaglia.itch.io/emmarichi" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;">▶ Play Now</a>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">🚀 Create Your Game</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Games Created</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Happy Players</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Available Genres</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Possibilities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAY SECTION -->
+<section id="play">
+  <div class="max-container reveal">
+    <div class="center-text">
+      <div class="section-tag">🕹️ Live Demo</div>
+      <h2 class="section-title">Discover <span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent">EmmaRichi</span></h2>
+      <p class="section-desc">Our first personalized video game is already live. Experience it for yourself!</p>
+    </div>
+    <div class="play-card">
+      <span class="play-emoji">🎮</span>
+      <h3>EmmaRichi is live on itch.io!</h3>
+      <p>Play our video game right in your browser — completely free. Experience the MyVideoGame magic and get inspired to create your own!</p>
+      <a class="play-btn" href="https://emmabattaglia.itch.io/emmarichi" target="_blank" rel="noopener">
+        ▶ Play Now — It's Free!
+      </a>
+      <br/>
+      <div class="itch-badge">
+        🎲 Available on itch.io · emmabattaglia.itch.io/emmarichi
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME DESCRIPTION -->
+<section id="game">
+  <div class="max-container reveal">
+    <div class="center-text">
+      <div class="section-tag">🕹️ The Product</div>
+      <h2 class="section-title">Games that <span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent">speak about you</span></h2>
+      <p class="section-desc">
+        With MyVideoGame you can build the video game of your dreams:
+        you choose the genre, the characters, the story and the aesthetic.
+        We make it happen.
+      </p>
+    </div>
+    <div class="game-grid">
+      <div class="game-visual">
+        <div class="game-glow"></div>
+        <div class="game-icon-big">🎮</div>
+      </div>
+      <div class="game-features">
+        <div class="feature-item">
+          <div class="feat-icon c1">🧑‍🎨</div>
+          <div class="feat-text">
+            <h4>Full Customization</h4>
+            <p>Choose every detail: hero, setting, music, gameplay and plot. The game reflects your unique identity.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon c2">⚡</div>
+          <div class="feat-text">
+            <h4>Fast Development</h4>
+            <p>Thanks to our advanced technology, your game is ready in record time with zero compromises on quality.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon c3">🌍</div>
+          <div class="feat-text">
+            <h4>Cross-Platform</h4>
+            <p>Play anywhere: PC, mobile, console. Your game follows you wherever you go.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon c4">🏆</div>
+          <div class="feat-text">
+            <h4>AAA Quality</h4>
+            <p>Professional-grade graphics, audio and mechanics. Every game is a work of art.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="max-container reveal">
+    <div class="center-text">
+      <div class="section-tag">⚙️ The Process</div>
+      <h2 class="section-title">How it <span style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent">works</span></h2>
+      <p class="section-desc">From your dream to your finished game, in just 4 simple steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">💡</div>
+        <h3>Share Your Idea</h3>
+        <p>Tell us your game vision: genre, story, characters. No technical skills required whatsoever.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🎨</div>
+        <h3>We Design It</h3>
+        <p>We design your game based on your ideas — no input needed from your side, we take care of everything.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🔗</div>
+        <h3>Play & Share</h3>
+        <p>We send you the link — you can play your game right away and share it with friends instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="max-container reveal">
+    <div class="center-text">
+      <div class="section-tag">👥 About Us</div>
+      <h2 class="section-title">The team behind <span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent">MyVideoGame</span></h2>
+      <p class="section-desc">Gaming and technology enthusiasts, united by the goal of making gaming accessible to everyone.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar a1">👩‍💻</div>
+        <h3>Emma Battaglia</h3>
+        <div class="role">Co-founder · Information Engineering</div>
+        <p class="bio">Information engineer and tech visionary. She builds the magic behind every personalized game.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar a2">👨‍💼</div>
+        <h3>Riccardo Tivan</h3>
+        <div class="role">Co-founder · Business Manager</div>
+        <p class="bio">Business strategist with a passion for gaming. He turns great ideas into a great company.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-container reveal">
+    <div class="center-text">
+      <div class="section-tag">✉️ Contact</div>
+      <h2 class="section-title">Ready to <span style="background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent">get started?</span></h2>
+      <p class="section-desc">Tell us about your project or subscribe to our newsletter to stay updated.</p>
+    </div>
+    <div class="contact-wrapper">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="name@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Project type</label>
+          <select name="project_type">
+            <option>🎮 Adventure Game</option>
+            <option>🏟️ Sports Game</option>
+            <option>🧩 Puzzle Game</option>
+            <option>🔫 Action / Shooter</option>
+            <option>📖 RPG / Story</option>
+            <option>🎲 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Describe your idea</label>
+          <textarea name="message" placeholder="Tell us about the video game you have in mind..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">🚀 Submit My Project</button>
+      </form>
+
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.08);">
+        <p style="font-size:.85rem; color:rgba(255,255,255,.5); margin-bottom:.8rem;">📩 Subscribe to our newsletter</p>
+        <div class="newsletter-strip">
+          <input type="email" placeholder="Your email address..." />
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MyVideoGame</div>
+  <p>© 2026 MyVideoGame · All rights reserved · Made with ❤️ in Italy</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+
+  // Form submit
+  function handleSubmit(e){
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✅ Message sent!';
+    btn.style.background = 'linear-gradient(135deg,#10b981,#06b6d4)';
+    btn.style.boxShadow = '0 8px 30px rgba(16,185,129,.4)';
+    setTimeout(() => {
+      btn.textContent = '🚀 Submit My Project';
+      btn.style.background = '';
+      btn.style.boxShadow = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
